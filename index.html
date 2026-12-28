@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Khaloudi 🤍</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars-background" id="starsBackground"></div>
+
+    <main class="container">
+
+        <section id="welcomePage" class="page">
+            <h1>Hey, Khaloudi. 🤍</h1>
+            <p>There's something waiting for you...</p>
+            <button id="enterButton">Enter 🤍</button>
+        </section>
+
+        <section id="mainPage" class="page hidden">
+            <h1>Four little reminders for you.</h1>
+            <p class="subtitle">Open each star, one by one. ✨</p>
+
+            <div class="stars-container" id="starsContainer">
+                <button class="message-star" data-index="0">★</button>
+                <button class="message-star" data-index="1">★</button>
+                <button class="message-star" data-index="2">★</button>
+                <button class="message-star" data-index="3">★</button>
+            </div>
+
+            <p id="progressText">0 / 4 stars opened</p>
+
+            <div id="finalSection" class="hidden">
+                <p class="final-hint">You found them all. ♡</p>
+                <button id="finalStar">✦</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="messageModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeModal" class="close-button">×</button>
+            <p id="messageText"></p>
+        </div>
+    </div>
+
+    <div id="finalModal" class="modal hidden">
+        <div class="modal-content final-content">
+            <button id="closeFinalModal" class="close-button">×</button>
+            <h2>One last thing... ♡</h2>
+            <p>
+                No matter what life brings,
+                I hope you always remember how loved you are.
+            </p>
+            <p class="signature">Forever yours. 🤍</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
