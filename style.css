@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b1026;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.stars-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.twinkle-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.page {
+    width: 100%;
+    max-width: 600px;
+    animation: fadeIn 1s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+p {
+    color: #d5d8e8;
+    line-height: 1.8;
+}
+
+#enterButton {
+    margin-top: 35px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #0b1026;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#enterButton:hover {
+    transform: scale(1.06);
+}
+
+.subtitle {
+    margin-bottom: 45px;
+    font-size: 15px;
+}
+
+.stars-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.message-star {
+    background: transparent;
+    border: none;
+    color: #fff0ad;
+    font-size: 48px;
+    cursor: pointer;
+    text-shadow: 0 0 12px #ffe69b, 0 0 25px #ffdb80;
+    transition: 0.4s ease;
+    animation: starGlow 2.5s infinite alternate;
+}
+
+.message-star:hover {
+    transform: scale(1.2);
+}
+
+.message-star.opened {
+    opacity: 0.45;
+    color: #a8a9b8;
+    text-shadow: none;
+    animation: none;
+}
+
+@keyframes starGlow {
+    from {
+        text-shadow: 0 0 8px #ffe69b;
+    }
+    to {
+        text-shadow: 0 0 22px #ffe69b, 0 0 35px #fff1c5;
+    }
+}
+
+#progressText {
+    margin-top: 35px;
+    font-size: 14px;
+    color: #aeb6d1;
+}
+
+#finalSection {
+    margin-top: 45px;
+    animation: fadeIn 1.2s ease;
+}
+
+.final-hint {
+    margin-bottom: 15px;
+}
+
+#finalStar {
+    background: transparent;
+    border: none;
+    color: #fff0b5;
+    font-size: 85px;
+    cursor: pointer;
+    text-shadow: 0 0 15px #ffe69b, 0 0 35px #fff0b5;
+    animation: finalGlow 2s infinite alternate;
+}
+
+@keyframes finalGlow {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 12px #ffe69b;
+    }
+    to {
+        transform: scale(1.12);
+        text-shadow: 0 0 30px #ffe69b, 0 0 50px #fff0b5;
+    }
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: rgba(3, 6, 18, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    animation: fadeIn 0.4s ease;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 45px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    background: #151c38;
+    box-shadow: 0 0 35px rgba(255, 230, 155, 0.12);
+    text-align: center;
+    animation: popIn 0.5s ease;
+}
+
+.modal-content p {
+    font-size: 19px;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.final-content h2 {
+    font-weight: normal;
+    margin-bottom: 25px;
+    color: #fff0b5;
+}
+
+.final-content p {
+    font-size: 17px;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #fff0b5;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    .stars-container {
+        gap: 20px;
+    }
+
+    .message-star {
+        font-size: 43px;
+    }
+}
